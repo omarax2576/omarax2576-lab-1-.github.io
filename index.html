@@ -126,7 +126,16 @@ footer{background:#12365a;color:#c4d6e6;padding:28px 0;font-size:.88rem}footer a
 <h2>Crear cuenta</h2><p class="sub">Sin aval. Tres pasos.</p>
 <div class="prog"><b id="pb" style="width:33%"></b></div>
 <div class="fl" id="st1"><label>Soy<select id="rol"><option>Inquilino</option><option>Anfitrión</option></select></label><input type="text" id="rn" placeholder="Nombre completo"><input type="email" id="rm" placeholder="Correo"><button class="btn" id="n1" style="margin:0">Continuar</button></div>
-<div class="fl" id="st2" hidden><p>Verifica tu identidad con INE o pasaporte (simulación).</p><button class="btn" id="vb" style="margin:0">📷 Subir identificación</button><p id="vm"></p><button class="btn" id="n2" style="margin:0" hidden>Continuar</button></div>
+<div class="fl" id="st2" hidden>
+  <p>Verifica tu identidad con INE o pasaporte (simulación).</p>
+  <input type="file" id="ine-input" accept="image/png, image/jpeg, image/webp" hidden>
+  <button type="button" class="btn" id="btn-subir" style="margin:0">📷 Subir identificación</button>
+  <div id="preview-container" style="display:none;margin-top:12px">
+    <img id="ine-preview" alt="Vista previa de identificación" style="max-width:100%;border-radius:8px;border:1px solid #2dd4bf">
+    <p id="estado-validacion" style="margin-top:8px"></p>
+  </div>
+  <button type="button" class="btn" id="btn-continuar-id" disabled style="margin:0;opacity:.5;cursor:not-allowed">Continuar</button>
+</div>
 <div class="fl" id="st3" hidden><h3 class="ok">¡Listo, <span id="un"></span>! ✅</h3><p>Tu perfil quedó verificado (demostración, no se guardan datos).</p><a class="btn" id="go" style="margin:0" href="#buscar">Ir a buscar cuarto</a></div></section>
 </main>
 
@@ -139,24 +148,15 @@ footer{background:#12365a;color:#c4d6e6;padding:28px 0;font-size:.88rem}footer a
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
-/* ═══════ CONFIGURACIÓN: PEGA AQUÍ TUS FOTOS 360° ═══════
- Fotos equirectangulares (2:1, p. ej. 4096×2048, JPG) servidas con CORS abierto
- (Cloudinary, Imgur o tu servidor con Access-Control-Allow-Origin: *).
- Orden de los espacios: [0] Recámara, [1] Baño, [2] Sala, [3] Cocina */
-const FOTOS_DEFAULT=['','','',''];   // se aplican a TODAS las tarjetas
-const FOTOS_POR_CUARTO={             // opcional: fotos propias por cuarto (0 a 7)
- // 0:['https://tu-cdn.com/c0-recamara.jpg','https://tu-cdn.com/c0-bano.jpg','https://tu-cdn.com/c0-sala.jpg','https://tu-cdn.com/c0-cocina.jpg'],
-};
-/* HOTSPOTS por espacio: a = espacio destino, lon 0-360 (0 = borde izquierdo de la foto, 180 = centro),
- lat -90 a 90 (negativo = hacia el piso). Ajústalos a las puertas de tus fotos reales. */
+const FOTOS_DEFAULT=['','','',''];
+const FOTOS_POR_CUARTO={};
 const HOTSPOTS=[
- [{a:1,lon:347,lat:-8},{a:2,lon:180,lat:-30}],   // desde Recámara
- [{a:0,lon:344,lat:-8},{a:3,lon:162,lat:-30}],   // desde Baño
- [{a:0,lon:13,lat:-8},{a:3,lon:216,lat:-30}],    // desde Sala
- [{a:2,lon:72,lat:-30},{a:1,lon:234,lat:-30}]    // desde Cocina
+ [{a:1,lon:347,lat:-8},{a:2,lon:180,lat:-30}],
+ [{a:0,lon:344,lat:-8},{a:3,lon:162,lat:-30}],
+ [{a:0,lon:13,lat:-8},{a:3,lon:216,lat:-30}],
+ [{a:2,lon:72,lat:-30},{a:1,lon:234,lat:-30}]
 ];
 const VISTA_INICIAL={lon:100,lat:0,fov:75},MAX_FOTO_SUBIDA=4096;
-/* ═══════════════════════════════════════════════════ */
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],P=['inicio','buscar','anfitriones','como-funciona','mercado','equipo','registro'],fm=n=>'$'+Math.round(n).toLocaleString('es-MX');
 const D=[['Cuarto cerca de CU','Coyoacán',3200,3600,10],['Habitación amueblada','Benito Juárez',4800,4500,14],['Cuarto con baño propio','Cuauhtémoc',5200,4700,13],['Recámara en depa de roomies','Miguel Hidalgo',7600,6000,15],['Cuarto cerca de Santo Tomás','Miguel Hidalgo',4300,5200,11],['Habitación luminosa','Coyoacán',5400,4300,12],['Cuarto económico','Cuauhtémoc',2800,3300,9],['Suite para estudiante','Benito Juárez',6900,6200,18]].map((a,i)=>({i,n:a[0],z:a[1],p:a[2],r:a[3],m:a[4]}));
 const sem=(p,r)=>{const x=p/r;return x<=.95?['g','Accesible']:x<=1.1?['y','Valor de mercado']:['r','Especulativo']};
@@ -180,8 +180,67 @@ const f=+$('#fe').value;$('#fev').textContent=f+'%';const t=p*f/100;$('#fo2').in
 $('#cf').onsubmit=e=>{e.preventDefault();$('#cm').textContent='¡Gracias! Te responderemos pronto.';e.target.reset()};
 const step=n=>{[1,2,3].forEach(i=>$('#st'+i).hidden=i!==n);$('#pb').style.width=n*33.3+'%'};
 $('#n1').onclick=()=>{if(!$('#rn').value.trim()||!$('#rm').value.includes('@')){$('#rn').focus();return}step(2)};
-$('#vb').onclick=()=>{$('#vm').textContent='Verificando…';setTimeout(()=>{$('#vm').innerHTML='<span class="ok">Identidad verificada ✅</span>';$('#n2').hidden=false},1200)};
-$('#n2').onclick=()=>{$('#un').textContent=$('#rn').value.split(' ')[0];$('#go').href=$('#rol').value==='Anfitrión'?'#anfitriones':'#buscar';step(3)};
+
+const ineInput = document.getElementById('ine-input');
+const btnSubir = document.getElementById('btn-subir');
+const previewContainer = document.getElementById('preview-container');
+const inePreview = document.getElementById('ine-preview');
+const estadoValidacion = document.getElementById('estado-validacion');
+const btnContinuar = document.getElementById('btn-continuar-id');
+
+function resetIdVerification(){
+  ineInput.value = '';
+  inePreview.removeAttribute('src');
+  previewContainer.style.display = 'none';
+  estadoValidacion.textContent = '';
+  btnContinuar.disabled = true;
+  btnContinuar.style.opacity = '0.5';
+  btnContinuar.style.cursor = 'not-allowed';
+}
+
+btnSubir.onclick = () => ineInput.click();
+
+ineInput.addEventListener('change', (evento) => {
+  const archivo = evento.target.files[0];
+  if (!archivo) return;
+
+  btnContinuar.disabled = true;
+  btnContinuar.style.opacity = '0.5';
+  btnContinuar.style.cursor = 'not-allowed';
+
+  if (!archivo.type.startsWith('image/')) {
+    previewContainer.style.display = 'block';
+    inePreview.removeAttribute('src');
+    estadoValidacion.textContent = '❌ El archivo debe ser una imagen (JPG o PNG).';
+    return;
+  }
+  if (archivo.size > 5 * 1024 * 1024) {
+    previewContainer.style.display = 'block';
+    inePreview.removeAttribute('src');
+    estadoValidacion.textContent = '❌ La imagen pesa más de 5 MB.';
+    return;
+  }
+
+  inePreview.src = URL.createObjectURL(archivo);
+  previewContainer.style.display = 'block';
+  estadoValidacion.textContent = '⏳ Examinando documento...';
+
+  setTimeout(() => {
+    estadoValidacion.textContent = 'Identidad verificada ✅';
+    btnContinuar.disabled = false;
+    btnContinuar.style.opacity = '1';
+    btnContinuar.style.cursor = 'pointer';
+  }, 1200);
+});
+
+btnContinuar.onclick = () => {
+  if (btnContinuar.disabled) return;
+  $('#un').textContent = $('#rn').value.trim().split(' ')[0] || 'usuario';
+  $('#go').href = $('#rol').value === 'Anfitrión' ? '#anfitriones' : '#buscar';
+  step(3);
+  resetIdVerification();
+};
+
 $('#bm').onclick=()=>$('#nav').classList.toggle('open');
 const cs=new Set(),ZR={'Miguel Hidalgo':[20,20,270,150],'Cuauhtémoc':[300,20,280,150],'Coyoacán':[20,180,270,160],'Benito Juárez':[300,180,280,160]};
 function pos(d){const r=ZR[d.z],k=D.filter(x=>x.z===d.z).indexOf(d);return [r[0]+60+(k*85)%(r[2]-110),r[1]+70+(k%2)*45]}
