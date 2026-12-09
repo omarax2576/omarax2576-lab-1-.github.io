@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RoomieMex · Tu espacio ideal, a un precio real</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light;--bg:#f6f9fb;--s:#fff;--t:#0f2233;--m:#53677a;--b:#0e8f8a;--b2:#12365a;--l:#dbe5ec;--g:#2eaa5e;--y:#e7b416;--r:#d9483b;--h:linear-gradient(135deg,#12365a,#0e8f8a)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0b141d;--s:#122130;--t:#e8f0f6;--m:#93a7b9;--b:#31c3bc;--b2:#9cc7f0;--l:#223548;--h:linear-gradient(135deg,#0d2a47,#0a6b67)}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0b141d;--s:#122130;--t:#e8f0f6;--m:#93a7b9;--b:#31c3bc;--b2:#9cc7f0;--l:#223548;--h:linear-gradient(135deg,#0d2a47,#0a6b67)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--t);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#12365a;z-index:30}
+.w{max-width:1040px;margin:0 auto;padding:0 20px}
+header{background:#12365a;position:sticky;top:env(safe-area-inset-top,0px);z-index:20}
+header .w{display:flex;align-items:center;justify-content:space-between;height:58px}
+.logo{color:#fff;font-weight:800;font-size:1.2rem;text-decoration:none}
+nav{display:flex;gap:4px;align-items:center}
+nav a{color:#dbe8f3;text-decoration:none;padding:8px 12px;border-radius:99px;font-size:.92rem}
+nav a:hover{background:#ffffff22}nav a.on{background:#fff;color:#12365a;font-weight:700}
+nav a.cta{background:var(--b);color:#fff}
+#bm{display:none;background:none;border:0;color:#fff;font-size:1.6rem}
+@media(max-width:820px){#bm{display:block}nav{display:none;position:absolute;top:58px;left:0;right:0;background:#12365a;flex-direction:column;padding:10px 20px 16px;align-items:stretch}nav.open{display:flex}}
+.hero{background:var(--h);color:#fff;padding:56px 0 64px}
+.hero h1{font-size:clamp(2rem,6vw,3.3rem);line-height:1.1;margin:0 0 14px;max-width:14em}
+.hero p{max-width:36em;opacity:.93;font-size:1.1rem}
+.btn{display:inline-block;border:0;cursor:pointer;background:var(--b);color:#fff;font:inherit;font-weight:700;padding:12px 22px;border-radius:99px;text-decoration:none;margin:8px 8px 0 0}
+.btn.w2{background:#fff;color:#12365a}.btn.o{background:none;border:2px solid #fff;color:#fff}
+section.pg{padding:44px 0}
+h2{font-size:1.8rem;margin:0 0 6px;color:var(--b2)}.sub{color:var(--m);max-width:42em;margin:0 0 24px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.card{background:var(--s);border:1px solid var(--l);border-radius:16px;padding:20px}
+.card h3{margin:4px 0 6px;font-size:1.05rem}.card p{margin:0;color:var(--m);font-size:.95rem}
+.big{font-size:2.3rem;font-weight:800;color:var(--b);line-height:1}
+a.card{text-decoration:none;color:inherit;transition:.15s}a.card:hover{transform:translateY(-3px);border-color:var(--b)}
+.tools{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-bottom:20px}
+label{font-size:.85rem;color:var(--m);display:flex;flex-direction:column;gap:4px}
+select,input[type=number],input[type=text],input[type=email],textarea{font:inherit;padding:9px 12px;border-radius:10px;border:1px solid var(--l);background:var(--s);color:var(--t);min-width:0}
+input[type=range]{accent-color:var(--b)}
+.chip{border:1px solid var(--l);background:var(--s);color:var(--t);border-radius:99px;padding:7px 14px;cursor:pointer;font:inherit;font-size:.9rem}
+.chip.on{background:var(--b);color:#fff;border-color:var(--b)}
+.dot{display:inline-block;padding:3px 10px;border-radius:99px;font-size:.78rem;font-weight:700;color:#fff}
+.dg{background:var(--g)}.dy{background:var(--y);color:#1b1500}.dr{background:var(--r)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.price{font-size:1.4rem;font-weight:800}
+.fav{background:none;border:0;font-size:1.3rem;cursor:pointer}
+.two{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.out{background:var(--s);border:2px dashed var(--l);border-radius:16px;padding:20px;text-align:center}
+.bar{margin:14px 0}.bar span{display:flex;justify-content:space-between;font-size:.92rem}
+.bar i{display:block;height:10px;border-radius:99px;background:var(--l);margin-top:6px;overflow:hidden}
+.bar i b{display:block;height:100%;width:0;background:var(--b);transition:width 1s}
+details{background:var(--s);border:1px solid var(--l);border-radius:12px;padding:12px 16px;margin-bottom:10px}summary{cursor:pointer;font-weight:600}
+dialog{border:0;border-radius:18px;padding:24px;max-width:440px;width:92%;background:var(--s);color:var(--t)}dialog::backdrop{background:#000a}
+.prog{height:8px;background:var(--l);border-radius:99px;overflow:hidden;margin-bottom:20px}.prog b{display:block;height:100%;background:var(--b);transition:width .4s}
+.fl{display:flex;flex-direction:column;gap:12px;max-width:460px}
+.ok{color:var(--g);font-weight:700}
+#map{width:100%;height:auto;max-height:380px;background:var(--bg);border-radius:16px;border:1px solid var(--l)}.ct{border-collapse:collapse;width:100%;min-width:480px;font-size:.9rem}.ct th,.ct td{padding:8px 10px;border-bottom:1px solid var(--l);text-align:left}.ct th:first-child{color:var(--m);font-weight:600}
+.cv{width:100%;height:150px;object-fit:cover;border-radius:12px;margin-bottom:10px;display:block;transition:.2s}[data-t]:hover .cv{filter:brightness(1.08)}#vw canvas{display:block;cursor:grab}#sc .chip{text-align:center}
+#hl{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:1}#fd{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .35s;z-index:1}
+.hs{position:absolute;left:0;top:0;pointer-events:auto;border:2px solid #fff;background:#0e8f8acc;color:#fff;width:54px;height:54px;border-radius:50%;cursor:pointer;font-size:1.3rem;display:grid;place-items:center;animation:pl 1.6s infinite}.hs small{position:absolute;top:60px;background:#000b;padding:2px 8px;border-radius:99px;font-size:.75rem;white-space:nowrap}@keyframes pl{50%{box-shadow:0 0 0 12px #ffffff33}}
+footer{background:#12365a;color:#c4d6e6;padding:28px 0;font-size:.88rem}footer a{color:#fff;margin-right:14px}
+</style></head><body>
+<header><div class="w"><a class="logo" href="#inicio">🏠 RoomieMex</a>
+<button id="bm" aria-label="Menú">☰</button>
+<nav id="nav"><a data-r="inicio" href="#inicio">Inicio</a><a data-r="buscar" href="#buscar">Buscar cuarto</a><a data-r="anfitriones" href="#anfitriones">Anfitriones</a><a data-r="como-funciona" href="#como-funciona">Cómo funciona</a><a data-r="mercado" href="#mercado">Mercado</a><a data-r="equipo" href="#equipo">Equipo</a><a class="cta" data-r="registro" href="#registro">Registrarme</a></nav></div></header>
+
+<main>
+<section class="pg page" id="p-inicio" style="padding:0">
+<div class="hero"><div class="w"><h1>Tu espacio ideal, a un precio real y sin complicaciones.</h1>
+<p>Plataforma PropTech para rentar en la CDMX con precios justos calculados con IA, inmuebles verificados y sin aval con propiedad.</p>
+<a class="btn w2" href="#buscar">Buscar cuarto</a><a class="btn o" href="#anfitriones">Soy anfitrión</a></div></div>
+<div class="w" style="padding:44px 20px"><h2>El problema</h2><p class="sub">Rentar siendo joven o foráneo en la CDMX es caro, opaco y lleno de requisitos.</p>
+<div class="grid"><div class="card"><div class="big" data-n="86">0</div><h3>% aumento de rentas</h3><p>En zonas universitarias en dos años.</p></div>
+<div class="card"><div class="big" data-n="49">0</div><h3>% choca con el aval</h3><p>Lo señala como obstáculo principal.</p></div>
+<div class="card"><div class="big" data-n="37">0</div><h3>% desistió de rentar</h3><p>Por no contar con aval.</p></div>
+<div class="card"><div class="big" data-n="52">0</div><h3>% quiere contratos digitales</h3><p>Con validez legal.</p></div></div>
+<h2 style="margin-top:44px">Explora la plataforma</h2><div class="grid" style="margin-top:14px">
+<a class="card" href="#buscar"><div style="font-size:1.6rem">🔎</div><h3>Buscar cuarto</h3><p>Filtra por zona y presupuesto con semáforo de precios.</p></a>
+<a class="card" href="#anfitriones"><div style="font-size:1.6rem">🏡</div><h3>Anfitriones</h3><p>Calcula el precio equilibrado y tu fee.</p></a>
+<a class="card" href="#como-funciona"><div style="font-size:1.6rem">⚙️</div><h3>Cómo funciona</h3><p>Verificación, auditoría y contrato en 48 h.</p></a>
+<a class="card" href="#mercado"><div style="font-size:1.6rem">📊</div><h3>Mercado</h3><p>Resultados de 333 encuestas.</p></a></div></div>
+</section>
+
+<section class="pg page w" id="p-buscar" hidden>
+<h2>Buscar cuarto</h2><p class="sub">Ofertas de ejemplo del piloto. El semáforo compara el precio con la referencia del modelo.</p>
+<div class="tools"><label>Zona<select id="fz"><option value="">Todas</option><option>Coyoacán</option><option>Benito Juárez</option><option>Cuauhtémoc</option><option>Miguel Hidalgo</option></select></label>
+<label>Presupuesto máx.: <b id="fpv">$8,000</b><input type="range" id="fp" min="2000" max="8000" step="500" value="8000"></label>
+<label>Ordenar<select id="fo"><option value="p">Precio ↑</option><option value="s">Mejor precio</option></select></label>
+<div><button class="chip on" data-c="">Todos</button> <button class="chip" data-c="g">🟢 Accesible</button> <button class="chip" data-c="y">🟡 Mercado</button> <button class="chip" data-c="r">🔴 Especulativo</button></div>
+<button class="chip" id="ff">♥ Favoritos</button></div>
+<div class="card" style="margin-bottom:20px"><div class="row" style="margin-bottom:8px"><h3 style="margin:0">🗺️ Mapa y comparación</h3><small style="color:var(--m)">Esquema ilustrativo, sin escala</small></div><svg id="map" viewBox="0 0 600 360" role="img" aria-label="Mapa esquemático de las alcaldías piloto"></svg><p id="cmsg" class="sub" style="margin:8px 0 0"></p><div id="cmp" style="margin-top:12px"></div></div>
+<div class="grid" id="list"></div><p id="empty" class="sub" hidden>No hay cuartos con esos filtros.</p></section>
+
+<section class="pg page w" id="p-anfitriones" hidden>
+<h2>Anfitriones</h2><p class="sub">Calcula el precio equilibrado de tu cuarto y cuánto pagarías de fee al cerrar contrato.</p>
+<div class="two"><div class="card"><h3>Estimador de precio</h3><div class="fl" style="margin-top:12px">
+<label>Zona<select id="az"><option value="230">Coyoacán</option><option value="260">Benito Juárez</option><option value="240">Cuauhtémoc</option><option value="300">Miguel Hidalgo</option></select></label>
+<label>Tamaño: <b id="amv">12 m²</b><input type="range" id="am" min="8" max="30" value="12"></label>
+<label><span><input type="checkbox" class="ex" value="600"> Baño propio</span></label><label><span><input type="checkbox" class="ex" value="500"> Amueblado</span></label><label><span><input type="checkbox" class="ex" value="300"> Cerca de metro</span></label>
+<label>Precio que quieres cobrar (MXN)<input type="number" id="ap" value="4500" min="0" step="100"></label></div></div>
+<div class="out"><p class="sub" style="margin:0">Precio de referencia (ilustrativo)</p><div class="big" id="ar">—</div><p id="as" style="margin:12px 0"></p><p id="at" class="sub" style="margin:0"></p>
+<hr style="border:0;border-top:1px solid var(--l);margin:16px 0"><label>Fee de conexión: <b id="fev">10%</b><input type="range" id="fe" min="5" max="20" value="10"></label>
+<p id="fo2" style="margin:10px 0 0"></p></div></div>
+<p class="sub" style="margin-top:16px">Competidores como Homie cobran alrededor de 30% a 35% de un mes de renta. Las cifras de esta calculadora son ilustrativas, no las definitivas del proyecto.</p></section>
+
+<section class="pg page w" id="p-como-funciona" hidden>
+<h2>Cómo funciona</h2><p class="sub">Del registro al contrato digital en un máximo de 48 horas.</p>
+<div class="grid"><div class="card"><div class="big">1</div><h3>Verificación</h3><p>Identidad con INE o pasaporte e historial institucional o laboral.</p></div><div class="card"><div class="big">2</div><h3>Auditoría</h3><p>Revisión técnica, fiscal y jurídica del inmueble antes de publicar.</p></div><div class="card"><div class="big">3</div><h3>Precio con IA</h3><p>Modelo hedónico y semáforo: verde, amarillo o rojo.</p></div><div class="card"><div class="big">4</div><h3>Contrato y pago</h3><p>Firma digital, seguro de contingencia y pasarela integrada.</p></div></div>
+<h2 style="margin-top:40px">Preguntas frecuentes</h2>
+<details><summary>¿Necesito aval con propiedad?</summary><p>No. Se sustituye por verificación de identidad y un seguro de contingencia de arrendamiento.</p></details>
+<details><summary>¿Cuánto cuesta usar RoomieMex?</summary><p>Buscar y publicar es gratis. Se cobra un Fee de Conexión y Seguridad al formalizar el contrato, repartido entre inquilino y propietario.</p></details>
+<details><summary>¿Dónde operará el piloto?</summary><p>Cuauhtémoc, Coyoacán, Benito Juárez y Miguel Hidalgo, cerca de IPN, UNAM, UAM y La Salle.</p></details>
+<details><summary>¿Y si el propietario no usa tecnología?</summary><p>Habrá brigadas presenciales de alta asistida en colonias tradicionales.</p></details>
+<a class="btn" href="#registro">Crear mi cuenta</a></section>
+
+<section class="pg page w" id="p-mercado" hidden>
+<h2>Mercado y validación</h2><p class="sub">Muestra de 333 personas, con 95% de confianza y 5% de error.</p>
+<div class="two"><div><div class="bar"><span>Contratos digitales<b>52.4%</b></span><i><b data-w="52.4%"></b></i></div><div class="bar"><span>Seguro de daños<b>51.1%</b></span><i><b data-w="51.1%"></b></i></div><div class="bar"><span>Aval como obstáculo<b>49.3%</b></span><i><b data-w="49.3%"></b></i></div><div class="bar"><span>Cobro injusto (sí, una o varias veces)<b>50.5%</b></span><i><b data-w="50.5%"></b></i></div><div class="bar"><span>Desistió por no tener aval<b>36.7%</b></span><i><b data-w="36.7%"></b></i></div></div>
+<div class="card"><h3>Mercado en cifras</h3><p>• 9.2 millones de habitantes en la CDMX.<br>• 2.65 millones de jóvenes de 18 a 35 años.<br>• 65,000 personas con demanda inmediata.<br>• Meta: 100 inmuebles verificados en 4 meses y más de 1,500 registros en 3 meses.</p></div></div></section>
+
+<section class="pg page w" id="p-equipo" hidden>
+<h2>Equipo</h2><p class="sub">Estudiantes de Negocios Digitales, ESCA Santo Tomás, IPN.</p>
+<div class="grid"><div class="card"><div style="font-size:1.6rem">🧭</div><h3>Erick Jair Recio Paredes</h3><p>Dirección General.</p></div><div class="card"><div style="font-size:1.6rem">💻</div><h3>Omar Limón Nava</h3><p>Desarrollo de Software y UX/UI.</p></div><div class="card"><div style="font-size:1.6rem">📣</div><h3>Fernando Galván Montes</h3><p>Marketing y Comunidad.</p></div></div>
+<h2 style="margin-top:40px">Contacto</h2>
+<form id="cf" class="fl"><input type="text" placeholder="Nombre" required><input type="email" placeholder="Correo" required><textarea rows="3" placeholder="Mensaje" required></textarea><button class="btn" style="margin:0">Enviar</button><p id="cm" class="ok"></p></form></section>
+
+<section class="pg page w" id="p-registro" hidden>
+<h2>Crear cuenta</h2><p class="sub">Sin aval. Tres pasos.</p>
+<div class="prog"><b id="pb" style="width:33%"></b></div>
+<div class="fl" id="st1"><label>Soy<select id="rol"><option>Inquilino</option><option>Anfitrión</option></select></label><input type="text" id="rn" placeholder="Nombre completo"><input type="email" id="rm" placeholder="Correo"><button class="btn" id="n1" style="margin:0">Continuar</button></div>
+<div class="fl" id="st2" hidden><p>Verifica tu identidad con INE o pasaporte (simulación).</p><button class="btn" id="vb" style="margin:0">📷 Subir identificación</button><p id="vm"></p><button class="btn" id="n2" style="margin:0" hidden>Continuar</button></div>
+<div class="fl" id="st3" hidden><h3 class="ok">¡Listo, <span id="un"></span>! ✅</h3><p>Tu perfil quedó verificado (demostración, no se guardan datos).</p><a class="btn" id="go" style="margin:0" href="#buscar">Ir a buscar cuarto</a></div></section>
+</main>
+
+<dialog id="dl"><div id="dc"></div><div style="display:flex;gap:8px;margin-top:16px"><a class="btn" href="#registro" id="dv" style="margin:0">Solicitar visita</a><button class="chip" id="dx">Cerrar</button></div></dialog>
+<dialog id="tr" style="max-width:920px;padding:16px"><div class="row" style="margin-bottom:10px"><b id="tt"></b><button class="chip" id="tx">✕ Cerrar</button></div>
+<div id="vw" style="position:relative;height:min(58vh,480px);border-radius:14px;overflow:hidden;background:#000;touch-action:none"><span class="dot" style="position:absolute;left:10px;top:10px;z-index:2;background:#000a">Arrastra · rueda o pellizco para zoom</span><div id="hl"></div><div id="fd"></div></div>
+<div class="tools" style="margin:12px 0 8px" id="sc"></div>
+<div class="row" style="flex-wrap:wrap"><button class="chip" id="ta">▶ Giro automático</button><label style="flex-direction:row;align-items:center"><span class="chip" style="cursor:pointer">📤 Subir mi foto 360°</span><input type="file" id="tf" accept="image/*" multiple hidden></label><small id="um" style="color:var(--m)">Vista ilustrativa. Sube hasta 4 fotos 360° a la vez (nombra los archivos recamara, bano, sala, cocina o se asignan en orden).</small></div></dialog>
+<footer><div class="w"><a href="#inicio">Inicio</a><a href="#buscar">Buscar</a><a href="#anfitriones">Anfitriones</a><a href="#mercado">Mercado</a><a href="#equipo">Equipo</a><p>© 2026 RoomieMex · Proyecto académico, 7GM3, ESCA Santo Tomás, IPN. Las ofertas y precios son ilustrativos.</p></div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+/* ═══════ CONFIGURACIÓN: PEGA AQUÍ TUS FOTOS 360° ═══════
+ Fotos equirectangulares (2:1, p. ej. 4096×2048, JPG) servidas con CORS abierto
+ (Cloudinary, Imgur o tu servidor con Access-Control-Allow-Origin: *).
+ Orden de los espacios: [0] Recámara, [1] Baño, [2] Sala, [3] Cocina */
+const FOTOS_DEFAULT=['','','',''];   // se aplican a TODAS las tarjetas
+const FOTOS_POR_CUARTO={             // opcional: fotos propias por cuarto (0 a 7)
+ // 0:['https://tu-cdn.com/c0-recamara.jpg','https://tu-cdn.com/c0-bano.jpg','https://tu-cdn.com/c0-sala.jpg','https://tu-cdn.com/c0-cocina.jpg'],
+};
+/* HOTSPOTS por espacio: a = espacio destino, lon 0-360 (0 = borde izquierdo de la foto, 180 = centro),
+ lat -90 a 90 (negativo = hacia el piso). Ajústalos a las puertas de tus fotos reales. */
+const HOTSPOTS=[
+ [{a:1,lon:347,lat:-8},{a:2,lon:180,lat:-30}],   // desde Recámara
+ [{a:0,lon:344,lat:-8},{a:3,lon:162,lat:-30}],   // desde Baño
+ [{a:0,lon:13,lat:-8},{a:3,lon:216,lat:-30}],    // desde Sala
+ [{a:2,lon:72,lat:-30},{a:1,lon:234,lat:-30}]    // desde Cocina
+];
+const VISTA_INICIAL={lon:100,lat:0,fov:75},MAX_FOTO_SUBIDA=4096;
+/* ═══════════════════════════════════════════════════ */
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],P=['inicio','buscar','anfitriones','como-funciona','mercado','equipo','registro'],fm=n=>'$'+Math.round(n).toLocaleString('es-MX');
+const D=[['Cuarto cerca de CU','Coyoacán',3200,3600,10],['Habitación amueblada','Benito Juárez',4800,4500,14],['Cuarto con baño propio','Cuauhtémoc',5200,4700,13],['Recámara en depa de roomies','Miguel Hidalgo',7600,6000,15],['Cuarto cerca de Santo Tomás','Miguel Hidalgo',4300,5200,11],['Habitación luminosa','Coyoacán',5400,4300,12],['Cuarto económico','Cuauhtémoc',2800,3300,9],['Suite para estudiante','Benito Juárez',6900,6200,18]].map((a,i)=>({i,n:a[0],z:a[1],p:a[2],r:a[3],m:a[4]}));
+const sem=(p,r)=>{const x=p/r;return x<=.95?['g','Accesible']:x<=1.1?['y','Valor de mercado']:['r','Especulativo']};
+let fav=new Set();try{fav=new Set(JSON.parse(localStorage.getItem('rmf')||'[]'))}catch(e){}
+let cf='',onlyF=false;
+function route(){let h=(location.hash||'#inicio').slice(1);if(!P.includes(h))h='inicio';$$('.page').forEach(p=>p.hidden=p.id!=='p-'+h);$$('nav a').forEach(a=>a.classList.toggle('on',a.dataset.r===h));$('#nav').classList.remove('open');scrollTo(0,0);
+if(h==='mercado')setTimeout(()=>$$('.bar i b').forEach(b=>b.style.width=b.dataset.w),60);else $$('.bar i b').forEach(b=>b.style.width=0);
+if(h==='inicio')$$('[data-n]').forEach(e=>{let n=+e.dataset.n,c=0;const t=setInterval(()=>{c+=Math.ceil(n/30);if(c>=n){c=n;clearInterval(t)}e.textContent=c},30)})}
+function list(){const z=$('#fz').value,mx=+$('#fp').value;$('#fpv').textContent=fm(mx);let a=D.filter(d=>(!z||d.z===z)&&d.p<=mx&&(!cf||sem(d.p,d.r)[0]===cf)&&(!onlyF||fav.has(d.i)));
+a.sort($('#fo').value==='p'?(x,y)=>x.p-y.p:(x,y)=>x.p/x.r-y.p/y.r);$('#empty').hidden=!!a.length;drawMap(a);cmpUI();
+$('#list').innerHTML=a.map(d=>{const s=sem(d.p,d.r);return `<div class="card"><div data-t="${d.i}" style="position:relative;cursor:pointer"><img class="cv" src="${cover(d)}" alt="Foto 360 de ${d.n}"><span class="dot" style="position:absolute;left:8px;bottom:18px;background:#000b">🔄 Tour 360°</span></div><div class="row"><span class="dot d${s[0]}">${s[1]}</span><button class="fav" data-f="${d.i}">${fav.has(d.i)?'♥':'♡'}</button></div><h3>${d.n}</h3><p>${d.z} · ${d.m} m²</p><div class="row" style="margin-top:10px"><span class="price">${fm(d.p)}</span><span><button class="chip${cs.has(d.i)?' on':''}" data-k="${d.i}">⚖ Comparar</button> <button class="chip" data-d="${d.i}">Detalle</button></span></div></div>`}).join('')}
+$('#list').onclick=e=>{const f=e.target.dataset.f,d=e.target.dataset.d;if(f!=null){fav.has(+f)?fav.delete(+f):fav.add(+f);try{localStorage.setItem('rmf',JSON.stringify([...fav]))}catch(x){}list()}
+if(d!=null){const x=D[d],s=sem(x.p,x.r);$('#dc').innerHTML=`<h3>${x.n}</h3><p>${x.z} · ${x.m} m²</p><p><span class="dot d${s[0]}">${s[1]}</span></p><p>Precio: <b>${fm(x.p)}</b><br>Referencia del modelo: <b>${fm(x.r)}</b></p><p>✅ Anfitrión verificado<br>✅ Auditoría técnica, fiscal y jurídica<br>✅ Contrato digital, sin aval</p>`;$('#dl').showModal()}};
+$('#dx').onclick=()=>$('#dl').close();$('#dv').onclick=()=>$('#dl').close();
+['fz','fp','fo'].forEach(i=>$('#'+i).oninput=list);$$('[data-c]').forEach(b=>b.onclick=()=>{cf=b.dataset.c;$$('[data-c]').forEach(x=>x.classList.toggle('on',x===b));list()});
+$('#ff').onclick=e=>{onlyF=!onlyF;e.target.classList.toggle('on',onlyF);list()};
+function est(){const m=+$('#am').value;$('#amv').textContent=m+' m²';let r=m*$('#az').value+$$('.ex:checked').reduce((a,e)=>a+ +e.value,0);r=Math.round(r/50)*50;const p=+$('#ap').value||0,s=sem(p,r);
+$('#ar').textContent=fm(r);$('#as').innerHTML=`<span class="dot d${s[0]}">${s[1]}</span>`;$('#at').textContent=s[0]==='r'?'Tu precio supera la referencia. Bajarlo mejora tus posibilidades de cerrar.':s[0]==='y'?'Tu precio está en línea con el mercado.':'Tu precio es competitivo y atractivo.';
+const f=+$('#fe').value;$('#fev').textContent=f+'%';const t=p*f/100;$('#fo2').innerHTML=`Fee total: <b>${fm(t)}</b> (${fm(t/2)} inquilino + ${fm(t/2)} propietario)<br><small>Con 32.5% serían ${fm(p*.325)}.</small>`}
+['az','am','ap','fe'].forEach(i=>$('#'+i).oninput=est);$$('.ex').forEach(e=>e.onchange=est);
+$('#cf').onsubmit=e=>{e.preventDefault();$('#cm').textContent='¡Gracias! Te responderemos pronto.';e.target.reset()};
+const step=n=>{[1,2,3].forEach(i=>$('#st'+i).hidden=i!==n);$('#pb').style.width=n*33.3+'%'};
+$('#n1').onclick=()=>{if(!$('#rn').value.trim()||!$('#rm').value.includes('@')){$('#rn').focus();return}step(2)};
+$('#vb').onclick=()=>{$('#vm').textContent='Verificando…';setTimeout(()=>{$('#vm').innerHTML='<span class="ok">Identidad verificada ✅</span>';$('#n2').hidden=false},1200)};
+$('#n2').onclick=()=>{$('#un').textContent=$('#rn').value.split(' ')[0];$('#go').href=$('#rol').value==='Anfitrión'?'#anfitriones':'#buscar';step(3)};
+$('#bm').onclick=()=>$('#nav').classList.toggle('open');
+const cs=new Set(),ZR={'Miguel Hidalgo':[20,20,270,150],'Cuauhtémoc':[300,20,280,150],'Coyoacán':[20,180,270,160],'Benito Juárez':[300,180,280,160]};
+function pos(d){const r=ZR[d.z],k=D.filter(x=>x.z===d.z).indexOf(d);return [r[0]+60+(k*85)%(r[2]-110),r[1]+70+(k%2)*45]}
+function drawMap(a){const ids=new Set(a.map(d=>d.i));$('#map').innerHTML=Object.entries(ZR).map(([n,r])=>`<rect x="${r[0]}" y="${r[1]}" width="${r[2]}" height="${r[3]}" rx="18" fill="var(--s)" stroke="var(--l)" stroke-width="2"/><text x="${r[0]+14}" y="${r[1]+26}" fill="var(--m)" font-size="14" font-weight="700">${n}</text>`).join('')+D.map(d=>{const [x,y]=pos(d),s=sem(d.p,d.r)[0],c={g:'var(--g)',y:'var(--y)',r:'var(--r)'}[s],on=cs.has(d.i);return `<g data-k="${d.i}" style="cursor:pointer" opacity="${ids.has(d.i)?1:.2}"><circle cx="${x}" cy="${y}" r="${on?20:16}" fill="${c}" stroke="${on?'var(--b2)':'#fff'}" stroke-width="${on?4:2}"/><text x="${x}" y="${y+4}" text-anchor="middle" font-size="11" font-weight="700" fill="${s==='y'?'#1b1500':'#fff'}">${d.p/1000}k</text></g>`}).join('')}
+function tog(k){const m=$('#cmsg');if(cs.has(k))cs.delete(k);else if(cs.size>=3){m.textContent='Puedes comparar hasta 3 cuartos.';return}else cs.add(k);m.textContent='';list()}
+function cmpUI(){const a=[...cs].map(i=>D[i]),b=$('#cmp');if(a.length<2){b.innerHTML='<p class="sub" style="margin:0">Toca 2 o 3 puntos del mapa (o «Comparar» en las tarjetas) para verlos lado a lado. Seleccionados: '+a.length+'/3.</p>';return}
+const av=z=>{const q=D.filter(x=>x.z===z);return q.reduce((s,x)=>s+x.p,0)/q.length},best=Math.min(...a.map(d=>d.p/d.m)),R=(l,f)=>`<tr><th>${l}</th>${a.map(f).join('')}</tr>`;
+b.innerHTML=`<div style="overflow-x:auto"><table class="ct"><tr><th></th>${a.map(d=>`<th>${d.n}</th>`).join('')}</tr>`+R('Zona',d=>`<td>${d.z}</td>`)+R('Precio',d=>`<td><b>${fm(d.p)}</b></td>`)+R('Referencia IA',d=>`<td>${fm(d.r)}</td>`)+R('Vs. referencia',d=>{const v=Math.round((d.p/d.r-1)*100);return `<td>${v>0?'+':''}${v}%</td>`})+R('Tamaño',d=>`<td>${d.m} m²</td>`)+R('Precio por m²',d=>`<td>${fm(d.p/d.m)}${d.p/d.m===best?' 🏆':''}</td>`)+R('Promedio de la zona',d=>`<td>${fm(av(d.z))}</td>`)+R('Semáforo',d=>{const s=sem(d.p,d.r);return `<td><span class="dot d${s[0]}">${s[1]}</span></td>`})+`</table></div><button class="chip" id="cc" style="margin-top:10px">Limpiar comparación</button>`;$('#cc').onclick=()=>{cs.clear();list()}}
+$('#map').addEventListener('click',e=>{const g=e.target.closest('[data-k]');if(g)tog(+g.dataset.k)});
+$('#list').addEventListener('click',e=>{const k=e.target.dataset.k;if(k!=null)tog(+k)});
+const SC=['Recámara','Baño','Sala','Cocina'],PW=['#e9e1d3','#d9e8ee','#efe0d0','#e7eadb','#ddd8ea','#f0e3dd','#d8e6dc','#e8ddc8'],PC={},CV={},PWD=1536,PH=768;
+function pano(i,k){const key=i+'-'+k;if(PC[key])return PC[key];const W=PWD,H=PH,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d'),R=(a,b,w,h,f)=>{x.fillStyle=f;x.fillRect(a*W,b*H,w*W,h*H)};
+let g=x.createLinearGradient(0,0,0,H*.3);g.addColorStop(0,'#fafafa');g.addColorStop(1,'#e2e2e2');x.fillStyle=g;x.fillRect(0,0,W,H*.3);R(0,.3,1,.42,PW[i%8]);
+g=x.createLinearGradient(0,H*.72,0,H);g.addColorStop(0,'#b88a5a');g.addColorStop(1,'#6e4a2a');x.fillStyle=g;x.fillRect(0,H*.72,W,H*.28);
+R(0,.69,1,.03,'#fffa');for(let a=0;a<4;a++)R(a*.25,.3,.003,.42,'#0002');for(let a=0;a<40;a++)R(a/40,.72,.0015,.28,'#0002');
+const win=a=>{R(a,.36,.1,.22,'#8fc7ee');R(a+.048,.36,.004,.22,'#fff');R(a,.46,.1,.004,'#fff')},door=a=>{R(a,.36,.07,.36,'#8a5a36');R(a+.055,.55,.006,.02,'#e8c26a')},ell=(a,b,w,h,f)=>{x.fillStyle=f;x.beginPath();x.ellipse(a*W,b*H,w*W,h*H,0,0,7);x.fill()};
+if(k==0){ell(.38,.88,.12,.07,'#c0503f66');win(.06);R(.28,.5,.17,.12,'#4a6fa5');R(.28,.46,.17,.05,'#f4f4f4');R(.28,.62,.17,.1,'#33506f');R(.47,.56,.04,.09,'#6b4a2c');R(.58,.52,.14,.04,'#7a5430');R(.6,.56,.01,.16,'#5a3c22');R(.7,.56,.01,.16,'#5a3c22');R(.62,.44,.08,.08,'#222');R(.8,.34,.09,.38,'#a8805a');door(.93)}
+if(k==1){for(let a=0;a<64;a++)R(a/64,.3,.0008,.42,'#0003');for(let b=0;b<10;b++)R(0,.3+b*.042,1,.001,'#0003');R(.15,.38,.08,.12,'#cfe7f2');R(.14,.56,.1,.05,'#fff');R(.15,.61,.08,.11,'#e6e6e6');R(.45,.5,.04,.07,'#f1f1f1');R(.45,.57,.045,.07,'#fff');R(.7,.32,.14,.4,'#9fd6ef88');R(.7,.32,.003,.4,'#888');R(.84,.32,.003,.4,'#888');door(.92)}
+if(k==2){ell(.3,.88,.14,.07,'#4a6fa566');win(.72);R(.15,.48,.2,.08,'#6a7e94');R(.15,.54,.2,.1,'#7a8fa6');R(.14,.5,.015,.14,'#5d7087');R(.35,.5,.015,.14,'#5d7087');R(.4,.62,.08,.03,'#5a3c22');R(.52,.42,.12,.12,'#111');R(.56,.54,.04,.03,'#444');R(.9,.62,.03,.1,'#a05a3a');ell(.915,.55,.03,.07,'#3e9a52');door(.0)}
+if(k==3){R(.08,.58,.36,.14,'#d9d4cc');R(.08,.56,.36,.025,'#555');R(.08,.36,.36,.14,'#c08f5a');for(let a=0;a<6;a++)R(.08+a*.06,.36,.002,.14,'#0004');R(.22,.55,.08,.01,'#111');R(.55,.36,.08,.36,'#cfd6dc');R(.6,.45,.003,.1,'#555');R(.7,.6,.1,.03,'#7a5430');R(.71,.63,.01,.09,'#5a3c22');R(.79,.63,.01,.09,'#5a3c22');win(.86)}
+return PC[key]=c}
+const UP={},TX={};
+function srcOf(i,k){return UP[i+'-'+k]||((FOTOS_POR_CUARTO[i]||[])[k]||FOTOS_DEFAULT[k])||pano(i,k)}
+function cover(d){const s=srcOf(d.i,0);if(typeof s==='string')return s;return CV[d.i]||(CV[d.i]=(()=>{const c=document.createElement('canvas'),w=s.width;c.width=360;c.height=170;c.getContext('2d').drawImage(s,w*.03,s.height*.25,w*.45,w*.45*170/360,0,0,360,170);return c.toDataURL('image/jpeg',.75)})())}
+function thumb(i,k){const s=srcOf(i,k);if(typeof s==='string')return s;const c=document.createElement('canvas');c.width=192;c.height=96;c.getContext('2d').drawImage(s,0,0,192,96);return c.toDataURL('image/jpeg',.7)}
+function buildSc(i){$('#sc').innerHTML=SC.map((n,k)=>`<button class="chip" data-s="${k}" style="padding:4px;border-radius:10px"><img src="${thumb(i,k)}" width="96" height="48" style="border-radius:8px;display:block;object-fit:cover" alt="${n}"><small>${n}</small></button>`).join('')}
+let R3,S3,cam,mesh,lon=0,lat=0,fov=75,auto=false,down=false,busy=false,raf,cur=[0,0];
+function initV(){if(R3)return true;if(!window.THREE){$('#vw').insertAdjacentHTML('beforeend','<p style="color:#fff;padding:60px 20px">No se pudo cargar el visor 360°.</p>');return false}
+R3=new THREE.WebGLRenderer({antialias:true});$('#vw').appendChild(R3.domElement);S3=new THREE.Scene();cam=new THREE.PerspectiveCamera(75,1,1,1100);const g=new THREE.SphereGeometry(500,60,40);g.scale(-1,1,1);mesh=new THREE.Mesh(g,new THREE.MeshBasicMaterial());S3.add(mesh);
+const el=R3.domElement,PT=new Map();let pd=0;
+el.onpointerdown=e=>{PT.set(e.pointerId,[e.clientX,e.clientY]);el.setPointerCapture(e.pointerId);down=true;pd=0};
+el.onpointermove=e=>{if(!PT.has(e.pointerId)||busy)return;const o=PT.get(e.pointerId);PT.set(e.pointerId,[e.clientX,e.clientY]);
+if(PT.size==2){const [a,b]=[...PT.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pd)fov=Math.max(25,Math.min(100,fov-(d-pd)*.15));pd=d}else{const k=.2*fov/75;lon-=(e.clientX-o[0])*k;lat+=(e.clientY-o[1])*k}};
+el.onpointerup=el.onpointercancel=e=>{PT.delete(e.pointerId);down=PT.size>0;pd=0};
+el.addEventListener('wheel',e=>{e.preventDefault();if(!busy)fov=Math.max(25,Math.min(100,fov+e.deltaY*.05))},{passive:false});return true}
+function getTex(i,k,cb){const key=i+'-'+k;if(TX[key])return cb(TX[key]);const done=t=>{t.minFilter=THREE.LinearFilter;t.generateMipmaps=false;TX[key]=t;cb(t)},u=(FOTOS_POR_CUARTO[i]||[])[k]||FOTOS_DEFAULT[k];
+if(UP[key])return done(new THREE.CanvasTexture(UP[key]));
+if(u){const L=new THREE.TextureLoader();L.setCrossOrigin('anonymous');return L.load(u,done,undefined,()=>done(new THREE.CanvasTexture(pano(i,k))))}
+done(new THREE.CanvasTexture(pano(i,k)))}
+function hsBuild(k){$('#hl').innerHTML=(HOTSPOTS[k]||[]).map((h,n)=>`<button class="hs" data-h="${n}" aria-label="Ir a ${SC[h.a]}">➤<small>${SC[h.a]}</small></button>`).join('')}
+function scene(i,k,cb){getTex(i,k,t=>{cur=[i,k];mesh.material.map=t;mesh.material.needsUpdate=true;$$('#sc [data-s]').forEach(b=>b.classList.toggle('on',+b.dataset.s===k));hsBuild(k);cb&&cb()})}
+function walk(h){if(busy)return;busy=true;const dl=((h.lon-lon+540)%360)-180,l0=lon,a0=lat,f0=fov,t0=performance.now();
+getTex(cur[0],h.a,()=>{(function st(t){const k=Math.min(1,(t-t0)/700),e=k*k*(3-2*k);lon=l0+dl*e;lat=a0+(h.lat*.4-a0)*e;fov=f0-(f0-40)*e;if(k>.5)$('#fd').style.opacity=1;
+if(k<1)requestAnimationFrame(st);else scene(cur[0],h.a,()=>{lon=h.lon;lat=0;fov=VISTA_INICIAL.fov;$('#fd').style.opacity=0;busy=false})})(t0)})}
+function loop(){raf=requestAnimationFrame(loop);if(auto&&!down&&!busy)lon+=.08;lat=Math.max(-85,Math.min(85,lat));cam.fov=fov;cam.updateProjectionMatrix();const p=(90-lat)*Math.PI/180,t=lon*Math.PI/180;cam.lookAt(500*Math.sin(p)*Math.cos(t),500*Math.cos(p),500*Math.sin(p)*Math.sin(t));R3.render(S3,cam);
+const w=$('#vw').clientWidth,hh=$('#vw').clientHeight;$$('#hl .hs').forEach(b=>{const h=(HOTSPOTS[cur[1]]||[])[+b.dataset.h];if(!h)return;const q=(90-h.lat)*Math.PI/180,r=h.lon*Math.PI/180,v=new THREE.Vector3(Math.sin(q)*Math.cos(r),Math.cos(q),Math.sin(q)*Math.sin(r)).multiplyScalar(400).project(cam);
+b.style.display=v.z<1&&Math.abs(v.x)<1.1&&Math.abs(v.y)<1.1?'':'none';b.style.transform=`translate(${(v.x*.5+.5)*w}px,${(-v.y*.5+.5)*hh}px) translate(-50%,-50%)`})}
+function openTour(i){const d=D[i];$('#tt').textContent=d.n+' · '+d.z;buildSc(i);$('#tr').showModal();if(!initV())return;sz();lon=VISTA_INICIAL.lon;lat=VISTA_INICIAL.lat;fov=VISTA_INICIAL.fov;busy=false;$('#fd').style.opacity=0;[1,2,3].forEach(k=>getTex(i,k,()=>{}));scene(i,0);cancelAnimationFrame(raf);loop()}
+function sz(){const v=$('#vw');R3.setSize(v.clientWidth,v.clientHeight);cam.aspect=v.clientWidth/v.clientHeight;cam.updateProjectionMatrix()}
+addEventListener('resize',()=>{if(R3&&$('#tr').open)sz()});
+$('#list').addEventListener('click',e=>{const t=e.target.closest('[data-t]');if(t)openTour(+t.dataset.t)});
+$('#sc').onclick=e=>{const b=e.target.closest('[data-s]');if(b&&R3&&!busy)scene(cur[0],+b.dataset.s)};
+$('#hl').onclick=e=>{const b=e.target.closest('.hs');if(b)walk(HOTSPOTS[cur[1]][+b.dataset.h])};
+$('#ta').onclick=e=>{auto=!auto;e.target.textContent=auto?'⏸ Giro automático':'▶ Giro automático'};
+$('#tx').onclick=()=>$('#tr').close();$('#tr').addEventListener('close',()=>cancelAnimationFrame(raf));
+$('#tf').onchange=async e=>{const fs=[...e.target.files].slice(0,4);if(!fs.length||!R3)return;const i=cur[0],used=new Set(),kw=[/rec|cuarto|bed|hab/i,/ba[nñ]o|bath/i,/sala|living/i,/coc|kitchen/i],pend=[];
+fs.forEach(f=>{const k=kw.findIndex((r,n)=>r.test(f.name)&&!used.has(n));if(k>=0)used.add(k);pend.push([k,f])});
+let n=cur[1];pend.forEach(q=>{if(q[0]<0){while(used.has(n%4))n++;q[0]=n%4;used.add(q[0])}});
+const ok=[];for(const [k,f] of pend){try{const im=await new Promise((res,rej)=>{const m=new Image();m.onload=()=>res(m);m.onerror=rej;m.src=URL.createObjectURL(f)});const c=document.createElement('canvas'),z=Math.min(1,MAX_FOTO_SUBIDA/im.width);c.width=im.width*z;c.height=im.height*z;c.getContext('2d').drawImage(im,0,0,c.width,c.height);UP[i+'-'+k]=c;delete TX[i+'-'+k];ok.push(SC[k])}catch(x){}}
+$('#um').textContent=ok.length?'Cargadas: '+ok.join(', ')+'. Solo durante esta sesión.':'No se pudo leer el archivo.';delete CV[i];e.target.value='';buildSc(i);scene(i,cur[1]);list()};
+addEventListener('hashchange',route);list();est();route();
+</script></body></html>
